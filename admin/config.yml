@@ -1,0 +1,80 @@
+# Sveltia CMS: the phone-friendly upload page at /admin
+# Sign in with a GitHub token ("Sign In with Token"), see README.md.
+backend:
+  name: github
+  repo: NEW-ACCOUNT/moving-sale
+  branch: main
+  commit_messages:
+    update: "Update {{slug}}"
+    uploadMedia: "Upload photo {{path}}"
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Every photo is shrunk and re-saved as WebP in your browser before upload.
+# This strips Exif metadata, including the phone's GPS location, so the public repo never holds it.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+
+collections:
+  - name: sale
+    label: Moving sale
+    editor:
+      preview: false
+    files:
+      - name: items
+        label: Items for sale
+        file: data/items.json
+        fields:
+          - name: items
+            label: Items
+            label_singular: item
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.title}}  ·  ${{fields.price}}  ·  {{fields.status}}"
+            fields:
+              - { name: title, label: "What is it?", widget: string, hint: "e.g. Grey 3-seater sofa" }
+              - name: photos
+                label: Photos
+                label_singular: photo
+                widget: list
+                hint: "First photo is the one shown in the grid."
+                field: { name: photo, label: Photo, widget: image, choose_url: false }
+              - { name: price, label: "Price (NZ$)", widget: number, value_type: float, min: 0, default: 0, hint: "0 shows as Free" }
+              - { name: negotiable, label: "Open to offers (shows 'ono')", widget: boolean, default: false, required: false }
+              - name: status
+                label: Status
+                widget: select
+                default: available
+                options:
+                  - { label: Available, value: available }
+                  - { label: Reserved, value: reserved }
+                  - { label: Sold, value: sold }
+              - name: condition
+                label: Condition
+                widget: select
+                required: false
+                options: ["Like new", "Good", "Fair", "Well loved"]
+              - { name: dimensions, label: "Size", widget: string, required: false, hint: "W × D × H, e.g. 210 × 90 × 85 cm" }
+              - { name: description, label: Description, widget: text, required: false }
+
+      - name: settings
+        label: Sale settings (contact, area, pickup)
+        file: data/settings.json
+        fields:
+          - { name: title, label: "Page title", widget: string, default: "Moving sale" }
+          - { name: intro, label: "Intro sentence", widget: text, required: false }
+          - { name: area, label: "Area (suburb/city only, NOT your address)", widget: string, required: false }
+          - { name: pickup, label: "Pickup / delivery", widget: string, required: false }
+          - { name: payment, label: "Payment", widget: string, required: false }
+          - { name: deadline, label: "Deadline", widget: string, required: false, hint: "e.g. Everything must go by 31 January" }
+          - { name: whatsapp, label: "WhatsApp number", widget: string, required: false, hint: "International format without +, e.g. 6421xxxxxxx. Leave empty to hide the button." }
+          - { name: sms, label: "Text (SMS) number", widget: string, required: false, hint: "e.g. +6421xxxxxxx. Leave empty to hide the button." }
+          - { name: email, label: "Email", widget: string, required: false, hint: "Leave empty to hide the button." }

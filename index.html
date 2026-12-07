@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keeps the page (and your contact details) out of Google. Share the link directly. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Moving sale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Downsizing</p>
+      <h1 id="sale-title">Moving sale</h1>
+      <p id="sale-intro" class="intro"></p>
+      <ul id="sale-facts" class="facts"></ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="setup-note" class="setup-note" hidden>
+      No contact details yet. Open <a href="admin/">/admin</a> → <strong>Sale settings</strong> and add WhatsApp, text or email.
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" class="chip is-active" data-filter="open" aria-pressed="true">For sale</button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="false">Everything (incl. sold)</button>
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+
+    <ul id="grid" class="grid"></ul>
+    <p id="empty" class="empty" hidden>Nothing listed yet. Check back soon.</p>
+  </main>
+
+  <footer class="wrap footer">
+    <p id="footer-note">Tap any item to see more photos and get in touch.</p>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <button type="button" class="close" id="detail-close" aria-label="Close">×</button>
+    <div class="detail-body">
+      <div class="gallery">
+        <div class="gallery-main"><img id="detail-photo" alt=""></div>
+        <div class="thumbs" id="detail-thumbs"></div>
+      </div>
+      <div class="info">
+        <p id="detail-status" class="badge"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-price" class="price"></p>
+        <dl id="detail-meta" class="meta"></dl>
+        <p id="detail-desc" class="desc"></p>
+        <div id="detail-contact" class="contact"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

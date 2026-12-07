@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "title": "EXAMPLE: Grey 3-seater sofa",
+      "photos": ["images/uploads/example-sofa.jpg", "images/uploads/example-sofa-2.jpg"],
+      "price": 350,
+      "negotiable": true,
+      "status": "available",
+      "condition": "Good",
+      "dimensions": "210 × 90 × 85 cm",
+      "description": "Example listing: delete me in /admin.\nComfy, no stains, smoke-free home. Cushions are removable for washing."
+    },
+    {
+      "title": "EXAMPLE: Work desk",
+      "photos": ["images/uploads/example-desk.jpg"],
+      "price": 120,
+      "negotiable": false,
+      "status": "reserved",
+      "condition": "Like new",
+      "dimensions": "140 × 70 × 75 cm",
+      "description": "Example listing: delete me in /admin."
+    },
+    {
+      "title": "EXAMPLE: Bookshelf",
+      "photos": [],
+      "price": 0,
+      "negotiable": false,
+      "status": "sold",
+      "condition": "Well loved",
+      "dimensions": "80 × 30 × 180 cm",
+      "description": "Example listing: delete me in /admin."
+    }
+  ]
+}
