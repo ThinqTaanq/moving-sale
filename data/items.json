@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "Folding wooden deckchair, beach print",
+      "photos": [
+        "images/uploads/beach-deckchair-1.webp"
+      ],
+      "price": 20,
+      "negotiable": false,
+      "status": "available",
+      "condition": "Good",
+      "description": "Classic folding deckchair with a hardwood frame and a fun seaside-print sling: seagulls, beach huts and a bucket and spade. Folds flat for storage or the car boot. Great for the deck, garden or beach."
+    },
+    {
       "title": "Bamboo monitor stand / desk riser",
       "photos": [
         "images/uploads/bamboo-monitor-stand-1.webp"
