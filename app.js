@@ -85,7 +85,6 @@
       settings.payment && '💵 ' + settings.payment,
       settings.deadline && '📅 ' + settings.deadline,
     ].filter(Boolean).forEach((t) => facts.append(el('li', { text: t })));
-    $('setup-note').hidden = hasContact();
   }
 
   function hasContact() {
