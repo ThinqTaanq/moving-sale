@@ -41,7 +41,12 @@
     <button type="button" class="close" id="detail-close" aria-label="Close">×</button>
     <div class="detail-body">
       <div class="gallery">
-        <div class="gallery-main"><img id="detail-photo" alt=""></div>
+        <div class="gallery-main" id="gallery-main">
+          <img id="detail-photo" alt="">
+          <button type="button" class="nav prev" id="photo-prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="nav next" id="photo-next" aria-label="Next photo">&#8250;</button>
+          <span class="photo-pos" id="photo-pos" aria-hidden="true"></span>
+        </div>
         <div class="thumbs" id="detail-thumbs"></div>
       </div>
       <div class="info">

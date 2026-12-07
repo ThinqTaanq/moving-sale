@@ -11,6 +11,12 @@
   let items = [];
   let settings = {};
   let filter = 'open';
+  // Current photo gallery in the open item: step(+1) / step(-1) move through it.
+  let gallery = { index: 0, count: 0, show: null };
+  function step(delta) {
+    if (gallery.count < 2 || !gallery.show) return;
+    gallery.show((gallery.index + delta + gallery.count) % gallery.count);
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -156,8 +162,18 @@
     const show = (i) => {
       photo.src = item.photos[i];
       photo.alt = item.title + (item.photos.length > 1 ? ' (photo ' + (i + 1) + ' of ' + item.photos.length + ')' : '');
-      thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
+      thumbs.querySelectorAll('button').forEach((b, j) => {
+        b.setAttribute('aria-current', String(i === j));
+        if (i === j) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+      gallery.index = i;
+      $('photo-pos').textContent = (i + 1) + ' / ' + item.photos.length;
     };
+    gallery = { index: 0, count: item.photos.length, show };
+    const many = item.photos.length > 1;
+    $('photo-prev').hidden = !many;
+    $('photo-next').hidden = !many;
+    $('photo-pos').hidden = !many;
     if (item.photos.length) {
       photo.hidden = false;
       if (item.photos.length > 1) {
@@ -232,6 +248,22 @@
     $('detail-close').addEventListener('click', closeItem);
     dlg.addEventListener('click', (e) => { if (e.target === dlg) closeItem(); });
     dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+    $('photo-prev').addEventListener('click', () => step(-1));
+    $('photo-next').addEventListener('click', () => step(1));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    // Swipe left/right on the photo (phones).
+    let touchX = null;
+    const main = $('gallery-main');
+    main.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    main.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
     window.addEventListener('hashchange', openFromHash);
   }
 
