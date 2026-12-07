@@ -2,7 +2,7 @@
 # Sign in with a GitHub token ("Sign In with Token"), see README.md.
 backend:
   name: github
-  repo: NEW-ACCOUNT/moving-sale
+  repo: ThinqTaanq/moving-sale
   branch: main
   commit_messages:
     update: "Update {{slug}}"
