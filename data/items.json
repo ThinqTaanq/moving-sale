@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "title": "Casio G-Shock watch, black cracked-pattern",
+      "photos": [
+        "images/uploads/casio-g-shock-1.webp",
+        "images/uploads/casio-g-shock-2.webp",
+        "images/uploads/casio-g-shock-3.webp"
+      ],
+      "price": 45,
+      "negotiable": false,
+      "status": "available",
+      "condition": "Good",
+      "description": "Black Casio G-Shock analog-digital watch with a cracked-pattern design on the bezel and face. Shock resistant, 200 m water resistant, with stopwatch, alarm and light. Strap and buckle in good shape."
+    },
+    {
       "title": "Folding wooden deckchair, beach print",
       "photos": [
         "images/uploads/beach-deckchair-1.webp"
